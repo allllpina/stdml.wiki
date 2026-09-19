@@ -28,6 +28,9 @@ This command resolves and installs all required Python packages for both the api
 just sync
 ```
 
+## Important
+Before running the services, Vault needs to be populated with your local configurations (database URLs, API keys, etc.). Ensure your `.env` file is present in the root directory with all the variables, then run:
+
 ## Bootstrapping the Infrastructure
 
 The local development environment runs on a k3d Kubernetes cluster, utilizing HashiCorp Vault for secrets management.
@@ -40,17 +43,15 @@ _This command spins up a lightweight K8s cluster named mlops-cluster and maps th
 
 **2. Deploy full infrastructure:**
 ```bash
-just infra-up
+just deploy
 ```
-_This command deploys Hashi Corp vault (in `dev` mode via Helm), Redis and Kafka_
+_This command deploys Hashi Corp vault (in `dev` mode via Helm), Redis, Kafka, seeds Vault and Redis and deploys API and Worker_
 
-**3. Seed Environment Variables into Vault:**
-Before running the services, Vault needs to be populated with your local configurations (database URLs, API keys, etc.). Ensure your `.env` file is present in the root directory with all the variables, then run:
+**3. Forward the API port:**
 
 ```bash
-just vault-seed
+just api-forward
 ```
-This script automatically parses your .env file and pushes the configuration into the running Vault pod.
 
 ## Notes
 
